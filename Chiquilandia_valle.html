@@ -4,220 +4,411 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>WEBSITE CEcyMagic</title>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <link rel="icon" href="Logo_cecy.jpeg" type="image/jpeg">
 
 <style>
 
-        body {
-            
-            background-color: #f2f2f2;
-            font-family: Arial, sans-serif;
-        }
+    /* CONFIGURACIÓN GENERAL */
 
-        h1 {
-            color: #0d069f;
-            text-align: center;
-        }
+    * {
+        box-sizing: border-box;
+    }
 
-        h2 {
-            color: #920a8dc0;
-            text-align: center;
-        }
+    body {
+        background-color: #f2f2f2;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 15px;
+        overflow-x: hidden;
+    }
+
+    h1 {
+        color: #0d069f;
+        text-align: center;
+        font-size: clamp(24px, 4vw, 38px);
+        margin: 20px 0;
+        overflow-wrap: break-word;
+    }
+
+    h2 {
+        color: #920a8dc0;
+        text-align: center;
+        font-size: clamp(17px, 2.5vw, 25px);
+        margin-bottom: 30px;
+    }
+
+    /* CONTENEDOR DE COLUMNAS */
+
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        margin: 0;
+    }
+
+    /* TARJETAS */
+
+    .card {
+        height: 100%;
+        min-height: 0;
+        border-radius: 15px;
+        padding: 15px;
+        margin-bottom: 25px;
+        background-color: white;
+    }
+
+    .card-title {
+        color: #0d80d7;
+        font-weight: bold;
+        text-align: center;
+        overflow-wrap: break-word;
+    }
+
+    .card-text {
+        color: #7a085e;
+        text-align: justify;
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+    }
+
+    /* IMÁGENES RESPONSIVAS */
+
+    .card-img-top {
+        width: 100%;
+        max-width: 10cm;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        display: block;
+        margin: 15px auto;
+        border-radius: 10px;
+    }
+
+    /* LISTAS */
+
+    ul {
+        color: #7a085e;
+        padding-left: 25px;
+        line-height: 1.7;
+        text-align: justify;
+    }
+
+    li {
+        margin-bottom: 10px;
+    }
+
+    /* VIDEO RESPONSIVO */
+
+    video {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 10px auto 20px;
+        border-radius: 10px;
+    }
+
+    /* TARJETA DE TIKTOK */
+
+    .tiktok-card {
+        text-align: center;
+        background-color: white;
+    }
+
+    .tiktok-img {
+        width: 180px;
+        max-width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin: 15px auto;
+    }
+
+    .btn-tiktok {
+        background-color: #111111;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 25px;
+        text-decoration: none;
+        display: inline-block;
+        font-weight: bold;
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+
+    .btn-tiktok:hover {
+        background-color: #a067f7;
+        color: white;
+    }
+
+    /* ENLACE DE REGRESO */
+
+    .regresar {
+        display: block;
+        text-align: center;
+        margin: 20px auto;
+        color: #0d069f;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .regresar:hover {
+        color: #920a8d;
+    }
+
+    hr {
+        border: 1px solid #cccccc;
+    }
+
+    /* TABLETS */
+
+    @media (max-width: 991px) {
 
         .card {
-            min-height: 1000px;
-            height: auto;
-            border-radius: 15px;
-            padding: 15px;
-            margin-bottom: 25px;
+            padding: 12px;
         }
 
         .card-title {
-            color: #0d80d7;
-            font-weight: bold;
+            font-size: 20px;
         }
 
         .card-text {
-            color: #7a085e;
-            text-align: justify;
-            font-family: Arial, sans-serif;
+            font-size: 15px;
         }
-        
-        .card-img-top {
-            
-            width: 10cm;
-            max-width: 100%;
-            height: 10cm;
-            object-fit: cover;
+
+    }
+
+    /* CELULARES */
+
+    @media (max-width: 767px) {
+
+        body {
+            padding: 8px;
+        }
+
+        h1 {
+            font-size: 25px;
+            line-height: 1.3;
+        }
+
+        h2 {
+            font-size: 17px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .row {
             display: block;
-            margin: 15px auto;
-            border-radius: 10px;
         }
 
-        .tiktok-card {
-            min-height: 350px;
-            text-align: center;
-            background-color: white;
+        .row > div {
+            width: 100%;
         }
 
-        .tiktok-img {
-            width: 180px;
-            height: 180px;
-            object-fit: cover;
-            border-radius: 12px;
-            margin: 15px auto;
+        .card {
+            width: 100%;
+            min-height: 0;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 18px;
+        }
+
+        .card-text {
+            font-size: 14px;
+        }
+
+        .card-img-top {
+            width: 100%;
+            max-width: 100%;
+            aspect-ratio: 1 / 1;
+            height: auto;
+        }
+
+        video {
+            width: 100%;
         }
 
         .btn-tiktok {
-            background-color: #111111;
-            color: white;
-            padding: 12px 25px;
-            border-radius: 25px;
-            text-decoration: none;
-            display: inline-block;
-            font-weight: bold;
+            font-size: 13px;
+            padding: 11px 18px;
         }
 
-        .btn-tiktok:hover {
-            background-color: #a067f7;
-            color: white;
-        }
+    }
 
-        hr {
-            border: 1px solid #cccccc;
-        }
-    </style>
-</head>  
+</style>
+
+</head>
 
 <body>
-    <div class="card-body text-center">
 
-    <font face="Lucida Handwriting">
-    <h1>VISITA EL PARQUE DE CHIQUILANDIA EN VALLE DE BRAVO</h1>
-</font>
- 
-   <h2>Aventurate a conocer las diverciones que esconde nuestro bello pueblo magico Valle de Bravo.</h2> 
+    <div class="container-fluid">
 
+        <div class="card-body text-center">
+
+            <font face="Lucida Handwriting">
+
+                <h1>VISITA EL PARQUE DE CHIQUILANDIA EN VALLE DE BRAVO</h1>
+
+            </font>
+
+            <h2>
+                Aventúrate a conocer las diversiones que esconde nuestro bello pueblo mágico Valle de Bravo.
+            </h2>
+
+        </div>
 
         <div class="row" id="div_1">
 
-            <div class="col-6">
+            <!-- PRIMERA COLUMNA -->
+
+            <div class="col-12 col-md-6">
 
                 <div class="card shadow">
 
                     <div class="card-body text-center">
 
                         <h3 class="card-title">
-                            UN LUGAR LLENO DE ATRACCION Y AMOR DENTRO DE VALLE DE BRAVO
+                            UN LUGAR LLENO DE ATRACCIÓN Y AMOR DENTRO DE VALLE DE BRAVO
                         </h3>
 
-
                         <h5 class="card-title">
-                           Un espacio de diversión familiar en Valle de Bravo
+                            Un espacio de diversión familiar en Valle de Bravo
                         </h5>
-                        
+
                         <img src="Chiqui_1.jpeg"
                             class="card-img-top"
-                            alt="Interior del museo">
-
+                            alt="Parque Chiquilandia">
 
                         <p class="card-text">
-                            Chiquilandia es un espacio recreativo ubicado en Valle de Bravo, 
-                            Estado de México, ideal para disfrutar de momentos de diversión y 
-                            convivencia en familia. Este parque infantil ofrece un ambiente 
-                            colorido y agradable, donde los más pequeños pueden jugar, explorar 
+                            Chiquilandia es un espacio recreativo ubicado en Valle de Bravo,
+                            Estado de México, ideal para disfrutar de momentos de diversión y
+                            convivencia en familia. Este parque infantil ofrece un ambiente
+                            colorido y agradable, donde los más pequeños pueden jugar, explorar
                             y disfrutar de diferentes atracciones.
                         </p>
 
                         <p class="card-text">
-                            Es un lugar que permite hacer una pausa durante un recorrido 
-                            turístico por Valle de Bravo y disfrutar de una experiencia 
+                            Es un lugar que permite hacer una pausa durante un recorrido
+                            turístico por Valle de Bravo y disfrutar de una experiencia
                             diferente, especialmente para quienes viajan acompañados de niños.
                         </p>
 
-
                         <h5 class="card-title">
-                           ¿Qué encontrarás en Chiquilandia?
+                            ¿Qué encontrarás en Chiquilandia?
                         </h5>
 
                         <img src="Chiqui_2.jpeg"
                             class="card-img-top"
-                            alt="Exhibición de objetos y piezas culturales">
-
+                            alt="Atracciones de Chiquilandia">
 
                         <p class="card-text">
                             Entre sus principales atractivos se encuentran:
                         </p>
 
-                       <p class="card-text">
-    <ul>
-        <li><strong>Juegos infantiles:</strong> estructuras recreativas para que los niños disfruten de actividades al aire libre.</li>
+                        <ul>
+                            <li>
+                                <strong>Juegos infantiles:</strong>
+                                estructuras recreativas para que los niños disfruten de actividades al aire libre.
+                            </li>
 
-        <li><strong>Resbaladillas:</strong> diferentes juegos con toboganes que hacen más divertida la visita.</li>
+                            <li>
+                                <strong>Resbaladillas:</strong>
+                                diferentes juegos con toboganes que hacen más divertida la visita.
+                            </li>
 
-        <li><strong>Espacios de convivencia:</strong> áreas para compartir momentos agradables en familia.</li>
+                            <li>
+                                <strong>Espacios de convivencia:</strong>
+                                áreas para compartir momentos agradables en familia.
+                            </li>
 
-        <li><strong>Áreas verdes:</strong> vegetación y espacios abiertos que complementan el entorno.</li>
+                            <li>
+                                <strong>Áreas verdes:</strong>
+                                vegetación y espacios abiertos que complementan el entorno.
+                            </li>
 
-        <li><strong>Zona de descanso:</strong> cuenta con bancas para sentarse y disfrutar del ambiente.</li>
-    </ul>
-</p>
+                            <li>
+                                <strong>Zona de descanso:</strong>
+                                cuenta con bancas para sentarse y disfrutar del ambiente.
+                            </li>
+                        </ul>
 
-
-                         <h5 class="card-title">
+                        <h5 class="card-title">
                             ¿Por qué visitar Chiquilandia?
                         </h5>
+
                         <img src="Chiqui_3.jpeg"
                             class="card-img-top"
-                            alt="Espacios culturales del museo">
-
+                            alt="Espacios recreativos de Chiquilandia">
 
                         <p class="card-text">
-                            Visitar Chiquilandia es una excelente alternativa 
-                            para incluir en un recorrido familiar por Valle de Bravo. 
-                            Es un espacio pensado para que la niñez tenga un lugar de 
-                            recreación, donde el juego, la diversión y la convivencia 
+                            Visitar Chiquilandia es una excelente alternativa
+                            para incluir en un recorrido familiar por Valle de Bravo.
+                            Es un espacio pensado para que la niñez tenga un lugar de
+                            recreación, donde el juego, la diversión y la convivencia
                             se convierten en los protagonistas.
                         </p>
 
                         <p class="card-text">
-                            Si estás de visita en este Pueblo Mágico, puedes aprovechar 
-                            para conocer este parque, tomar fotografías y disfrutar de 
+                            Si estás de visita en este Pueblo Mágico, puedes aprovechar
+                            para conocer este parque, tomar fotografías y disfrutar de
                             un momento agradable con los más pequeños de la familia.
                         </p>
 
+                    </div>
+
                 </div>
+
             </div>
+
+            <!-- SEGUNDA COLUMNA -->
+
+            <div class="col-12 col-md-6">
+
+                <div class="card shadow text-center">
+
+                    <video controls playsinline preload="metadata">
+                        <source src="Video_Chiqui.mp4" type="video/mp4">
+                        Tu navegador no puede reproducir este video.
+                    </video>
+
+                    <h5 class="card-title">
+                        VIDEO DONDE HAY DIVERSIÓN EN VALLE DE BRAVO
+                    </h5>
+
+                    <p class="card-text text-center">
+                        ¡Conoce, disfruta y comparte nuestras maravillas!
+                    </p>
+
+                    <a href="https://vt.tiktok.com/ZSsgBVsDX/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-tiktok">
+
+                        VER VIDEO EN TIKTOK
+
+                    </a>
+
+                </div>
+
+            </div>
+
         </div>
 
-      <div class="col-md-6">
-            <div class="card h-150 shadow">
-                <video controls>
-        <source src="Video_Chiqui.mp4" type="video/mp4" width="800">
-    </video>
+        <!-- REGRESAR AL PRINCIPIO -->
 
+        <a href="index.html" class="regresar">
+            REGRESAR AL PRINCIPIO
+        </a>
 
-                <h5 class="card-title">
-                            VIDEO DONDE HAY DIVERCION EN VALLE DE BRAVO
-                        </h5>
+    </div>
 
-                        <p class="card-text text-center">
-                            ¡Conoce, disfruta y comparte nuestras maravillas!
-                        </p>
-
-
-                        <a href="https://vt.tiktok.com/ZSsgBVsDX/"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="btn-tiktok">
-
-                            VER VIDEO EN TIKTOK
-                        </a>
-                </div>
-            </div>
-        </div>
-        <A HREF="index.html"> REGRESAR_PRINCIPIO</A>
-    </body>
+</body>
 </html>
